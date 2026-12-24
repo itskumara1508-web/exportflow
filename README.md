@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ExportFlow
 
-## Getting Started
+Automated B2B Buyer Discovery & Email Outreach Dashboard built for Indian export businesses (default focus: Singing Bowls & Home Decor exported to the United States, customizable for any product or country).
 
-First, run the development server:
+## Tech Stack
+- **Frontend:** Next.js 16 (App Router), React 19, Tailwind CSS v4, Lucide Icons, Recharts
+- **Backend:** Next.js Route Handlers (`/api/*`), Zod validation
+- **Database:** Prisma ORM with SQLite (`prisma/schema.prisma`, ready to switch to PostgreSQL for serverless deployments)
+- **AI Integration:** Google Gemini API REST service with smart rule-based fallback
+- **Email Integration:** Nodemailer (Gmail App Password / custom SMTP) with Product Presentation PDF attachments and simulated dry-run mode
+- **File Parsing:** SheetJS (`xlsx`) for CSV/Excel import + formula-safe CSV export
+
+## Core Modules
+1. **Dashboard Overview (`/`)** — Editorial hero showcase, 6 live KPI cards, Recharts source & location analytics, integration mode strip, and tabbed activity/outreach history.
+2. **Buyer Discovery (`/discover`)** — Search by product keyword, country, state, city, and source (`Google Maps`, `LinkedIn`, `Business Directories`, `Company Websites`) with automatic duplicate email & domain blocking.
+3. **Buyer Database (`/buyers`)** — Searchable, filterable, sortable 12-column table with CSV/Excel import, email syntax & MX validation, AI B2B vs. Individual classification, inline outreach status updates, and filtered CSV export.
+4. **Email Outreach & PDF Sender (`/outreach`)** — Select uncontacted valid B2B buyers, personalize with `{{Company_Name}}`, `{{Contact_Person}}`, `{{Product_Category}}`, attach a Product Presentation PDF, enforce daily limits & send delays, and log every email.
+5. **Settings (`/settings`)** — Masked configuration for Gemini API, Gmail/SMTP, Google Maps Places API, and export defaults (environment variables take precedence).
+
+## Local Development
 
 ```bash
+npm install
+cp .env.example .env
+# Optional: set GEMINI_API_KEY, GOOGLE_MAPS_API_KEY, Gmail/SMTP credentials
+npm run db:push
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment Notes
+- **Local / VPS / Railway / Render:** Works directly with SQLite and persistent disk storage.
+- **Vercel / Serverless:** Update `datasource db { provider = "postgresql" }` in `prisma/schema.prisma`, point `DATABASE_URL` to a hosted PostgreSQL database (Neon, Supabase, or Vercel Postgres), and run `prisma db push && npm run db:seed`. Add any optional API keys in your host's Environment Variables dashboard.

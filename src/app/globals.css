@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page-bg: #c9d2d9;
+  --panel-bg: #e2e2e2;
+  --ink: #0a070b;
+  --btn-bg: #f4f7f7;
+  --btn-ink: #0a070b;
+  --accent-image: #184857;
+  --accent-highlight: #bd5172;
+  --accent-blue: #4484b5;
+
+  --background: #c9d2d9;
+  --foreground: #0a070b;
+  --surface: #e2e2e2;
+  --border: rgba(10, 7, 11, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-panel: var(--panel-bg);
+  --color-ink: var(--ink);
+  --color-btn: var(--btn-bg);
+  --color-accent-pine: var(--accent-image);
+  --color-accent-rose: var(--accent-highlight);
+  --color-accent-sky: var(--accent-blue);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #c9d2d9;
+  color: #0a070b;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Main content panel matching #E2E2E2 with delicate ambient pastel aura continuity */
+.editorial-panel {
+  background-color: #e2e2e2;
+  background-image:
+    radial-gradient(50% 34% at 88% 12%, rgba(212, 166, 250, 0.28) 0%, rgba(212, 166, 250, 0) 70%),
+    radial-gradient(46% 32% at 10% 48%, rgba(250, 200, 152, 0.24) 0%, rgba(250, 200, 152, 0) 72%),
+    radial-gradient(48% 36% at 86% 86%, rgba(68, 132, 181, 0.14) 0%, rgba(68, 132, 181, 0) 72%);
+  color: #0a070b;
+}
+
+/* Hero pastel gradient blending seamlessly into #E2E2E2 */
+.hero-aura {
+  background-color: #e2e2e2;
+  background-image:
+    radial-gradient(48% 58% at 38% 36%, rgba(212, 166, 250, 0.72) 0%, rgba(212, 166, 250, 0) 70%),
+    radial-gradient(42% 52% at 58% 30%, rgba(242, 192, 232, 0.56) 0%, rgba(242, 192, 232, 0) 68%),
+    radial-gradient(44% 52% at 30% 74%, rgba(250, 200, 152, 0.66) 0%, rgba(250, 200, 152, 0) 70%),
+    radial-gradient(36% 42% at 72% 68%, rgba(68, 132, 181, 0.16) 0%, rgba(68, 132, 181, 0) 72%);
+}
+
+/* Content card over #E2E2E2 panel using crisp frosted #F4F7F7 */
+.glass-card {
+  background: rgba(244, 247, 247, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(10, 7, 11, 0.09);
+  box-shadow: 0 12px 30px -22px rgba(24, 72, 87, 0.25);
+}
+
+/* Buttons & pill tags using #F4F7F7 + #0A070B */
+.glass-pill {
+  background: #f4f7f7;
+  color: #0a070b;
+  border: 1px solid rgba(10, 7, 11, 0.12);
+  box-shadow: 0 2px 8px -4px rgba(10, 7, 11, 0.12);
+}
+
+.btn-primary {
+  background: #f4f7f7;
+  color: #0a070b;
+  border: 1.5px solid #0a070b;
+  box-shadow: 0 4px 12px -6px rgba(10, 7, 11, 0.25);
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #0a070b;
+  color: #f4f7f7;
+}
+
+.font-editorial {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+/* Visually hidden utility keeping elements accessible to screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible high-contrast focus ring */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #0a070b;
+  outline-offset: 2px;
+}
+
+/* Native dialog drawer backdrop */
+dialog.editorial-drawer {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  width: 100dvw;
+  height: 100dvh;
+}
+
+dialog.editorial-drawer::backdrop {
+  background: rgba(10, 7, 11, 0.38);
+  backdrop-filter: blur(4px);
+}
+
+/* Responsive table wrapper */
+.data-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.data-table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.data-table-wrapper thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+}
+
+/* Tabular numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(10, 7, 11, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(10, 7, 11, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

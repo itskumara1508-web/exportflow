@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Buyer {
+  id                    String     @id @default(cuid())
+  companyName           String
+  contactPerson         String
+  title                 String     @default("")
+  productCategory       String     @default("Singing Bowls")
+  country               String     @default("United States")
+  state                 String     @default("")
+  city                  String     @default("")
+  phone                 String     @default("")
+  email                 String     @unique
+  website               String     @default("")
+  websiteDomain         String     @default("")
+  emailStatus           String     @default("Pending")
+  emailValidationReason String     @default("")
+  buyerType             String     @default("Unclassified")
+  aiConfidence          Float?
+  aiRationale           String     @default("")
+  sourcePlatform        String     @default("Manual")
+  outreachStatus        String     @default("Not Contacted")
+  lastFollowUpDate      DateTime?
+  notes                 String     @default("")
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+  emailLogs             EmailLog[]
+
+  @@index([websiteDomain])
+  @@index([emailStatus])
+  @@index([buyerType])
+  @@index([outreachStatus])
+  @@index([sourcePlatform])
+  @@index([country, state])
+}
+
+model EmailLog {
+  id             String   @id @default(cuid())
+  buyerId        String?
+  buyer          Buyer?   @relation(fields: [buyerId], references: [id], onDelete: SetNull)
+  recipientEmail String
+  recipientName  String
+  companyName    String
+  subject        String
+  body           String
+  attachmentName String?
+  status         String   @default("Simulated")
+  errorMessage   String?
+  campaignName   String   @default("US Export Intro")
+  sentAt         DateTime @default(now())
+
+  @@index([sentAt])
+  @@index([status])
+}
+
+model DuplicateLog {
+  id             String   @id @default(cuid())
+  companyName    String
+  email          String
+  websiteDomain  String   @default("")
+  reason         String
+  sourcePlatform String   @default("Discovery")
+  blockedAt      DateTime @default(now())
+
+  @@index([blockedAt])
+}
+
+model DiscoveryRun {
+  id             String   @id @default(cuid())
+  productKeyword String
+  country        String
+  state          String   @default("")
+  city           String   @default("")
+  source         String
+  foundCount     Int      @default(0)
+  addedCount     Int      @default(0)
+  duplicateCount Int      @default(0)
+  mode           String   @default("simulated")
+  createdAt      DateTime @default(now())
+}
+
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
